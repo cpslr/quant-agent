@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+PyPortfolioOpt
+statsmodels
+yfinance
+forex-python
+# fincept_connector is provided by Fincept Terminal (optional, for live data)
+# fincept-connector
