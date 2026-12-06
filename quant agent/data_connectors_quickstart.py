@@ -1,19 +1,3 @@
-# data_connectors_quickstart
-# Exported from Fincept Notebook (cells marked with "# %%")
-
-# %% [markdown]
-# # Data Connectors from a Notebook
-#
-# **Data · Beginner · ~10 min · pandas + fincept_connector · needs an internet connection**
-#
-# Fincept Terminal ships with about 200 data connectors: small Python scripts in its `scripts` folder that fetch quotes, price history, FX rates, crypto, macro series and more. The terminal's screens use them, and so can your notebooks. `fincept_connector.run_enveloped` runs any connector and hands back one predictable result shape that drops straight into pandas. This notebook calls Yahoo Finance (quotes and price history), ExchangeRate (FX rates) and CoinPaprika (crypto), shows what a failed call looks like, and lists connectors that need no API key. It needs an internet connection and writes nothing to disk.
-#
-# **What you will see**
-# - The envelope a connector returns, and how to turn it into a DataFrame
-# - A live quote table for several symbols and a six-month price chart
-# - Latest FX rates and the top crypto assets, from two keyless non-Yahoo sources
-# - A failed call (a missing API key) handled without an exception
-# - Keyless connectors from the terminal's catalogue, by category
 
 # %% [markdown]
 # ## 1. Parameters
@@ -30,7 +14,6 @@ TOP_COINS = 10               # how many crypto assets to list
 # %% [markdown]
 # ## 2. Imports and chart style
 #
-# `fincept_connector` lives in the terminal's `scripts` folder, which is already on the notebook's Python path.
 
 # %%
 import datetime as dt
@@ -115,7 +98,6 @@ raw_quote
 # %% [markdown]
 # ## 5. A quote table for several symbols
 #
-# `yfinance_data.py batch_quotes` takes any number of symbols and returns one row each. We keep the most useful columns and index the table by symbol.
 
 # %%
 quotes = fetch("yfinance_data.py", "batch_quotes", *QUOTE_SYMBOLS)
@@ -262,5 +244,5 @@ keyless
 # - Save a key (for example FRED) in **Settings > Credentials**, then re-run section 9 without the `os.environ.pop` line.
 #
 # ---
-# *— Fincept Notebook · part of Fincept Terminal. Edit any cell and press Ctrl+Enter to run.*
+
 
